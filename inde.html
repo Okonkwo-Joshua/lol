@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz App</title>
+  <script src="tailwind.js"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+  <div class="bg-white shadow-lg rounded-lg p-6 w-full max-w-xl">
+    <h1 class="text-2xl font-bold mb-4 text-center">Simple Quiz</h1>
+    
+    <!-- Quiz container -->
+    <div id="quiz-container" class="space-y-4"></div>
+    
+    <!-- Navigation buttons -->
+    <div class="flex justify-between mt-6">
+      <button id="prev-btn" class="bg-blue-500 text-white px-4 py-2 rounded disabled:opacity-50">Previous</button>
+      <button id="next-btn" class="bg-blue-500 text-white px-4 py-2 rounded">Next</button>
+    </div>
+    
+    <!-- Submit button -->
+    <div class="mt-6 text-center">
+      <button id="submit-btn" class="bg-green-500 text-white px-6 py-2 rounded hidden">Submit Quiz</button>
+    </div>
+    
+    <!-- Score display -->
+    <div id="result" class="mt-6 text-center text-xl font-semibold"></div>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        question: "What is the capital of France?",
+        options: ["Berlin", "Madrid", "Paris", "Rome"],
+        answer: "Paris"
+      },
+      {
+        question: "Which language runs in a web browser?",
+        options: ["Java", "C", "Python", "JavaScript"],
+        answer: "JavaScript"
+      },
+      {
+        question: "What does CSS stand for?",
+        options: ["Central Style Sheets", "Cascading Style Sheets", "Computer Style Sheets", "Creative Style System"],
+        answer: "Cascading Style Sheets"
+      }
+    ];
+
+    let currentQuestion = 0;
+    const userAnswers = [];
+
+    const quizContainer = document.getElementById("quiz-container");
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const submitBtn = document.getElementById("submit-btn");
+    const result = document.getElementById("result");
+
+    function loadQuestion(index) {
+      const q = quizData[index];
+      quizContainer.innerHTML = `
+        <h2 class="text-lg font-semibold">${q.question}</h2>
+        ${q.options.map(opt => `
+          <label class="block">
+            <input type="radio" name="option" value="${opt}" 
+              ${userAnswers[index] === opt ? "checked" : ""} class="mr-2">
+            ${opt}
+          </label>
+        `).join("")}
+      `;
+      prevBtn.disabled = index === 0;
+      nextBtn.style.display = index === quizData.length - 1 ? "none" : "inline-block";
+      submitBtn.classList.toggle("hidden", index !== quizData.length - 1);
+    }
+
+    function saveAnswer() {
+      const selected = document.querySelector('input[name="option"]:checked');
+      if (selected) {
+        userAnswers[currentQuestion] = selected.value;
+      }
+    }
+
+    prevBtn.addEventListener("click", () => {
+      saveAnswer();
+      currentQuestion--;
+      loadQuestion(currentQuestion);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      saveAnswer();
+      currentQuestion++;
+      loadQuestion(currentQuestion);
+    });
+
+    submitBtn.addEventListener("click", () => {
+      saveAnswer();
+      let score = 0;
+      quizData.forEach((q, i) => {
+        if (userAnswers[i] === q.answer) score++;
+      });
+      result.textContent = `Your score: ${score} / ${quizData.length}`;
+    });
+
+    // Initialize
+    loadQuestion(currentQuestion);
+  </script>
+</body>
+</html>

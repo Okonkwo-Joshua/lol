@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="tailwind.js"></script>
+    
+</head>
+<body class="bg-gray-600 flex flex-col items-center justify-center h-screen">
+    <div class="bg-white p-6 rounded-lg shadow w-180">
+        <h1 class="text-xl font-bold mb-4 text-center">Todo List</h1>
+
+        <div class="flex gap-2 mb-4">
+            <input id="taskInput" type="text" placeholder="Add a new task" class="w-full p-2 border border-gray-300 rounded">
+            <input id="taskDate" type="date" placeholder="Current Date" class="w-full p-2 border border-gray-300 rounded">
+            <button id="addTaskBtn" class="bg-blue-500 text-white p-2 rounded">Add</button>
+            
+        </div>  
+
+        <ul id="tasklist" class="space-y-2"></ul>
+    </div>
+    <script>
+        const input = document.getElementById('taskInput');
+        const list = document.getElementById('tasklist');
+        const addBtn = document.getElementById('addTaskBtn');
+
+        addBtn.addEventListener(`click`, () => {
+            const task = input.value.trim();
+            if (task === ``) return;
+               console.log(task);
+            const li = document.createElement(`li`);
+            li.className = `flex justify-between  bg-blue-400 p-2 rounded`;
+            li.innerHTML = `<span>${task} ${taskDate.value}</span><button class="text-red-500 font-bold">x</button>`;  
+
+           li.querySelector(`button`).addEventListener(`click`, () =>  li.remove());
+            list.appendChild(li);
+            input.value = ``;
+
+            
+        });
+
+
+
+        
+
+    </script>
+
+    
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

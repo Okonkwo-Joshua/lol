@@ -1,0 +1,90 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.warp{
+    width:1100px;
+    margin: 0 auto;
+    background-color:rgb(233, 132, 8);
+    padding: 20px  0px;
+}
+img{
+    max-width: 25%;
+}
+nav{
+    display: flex;
+    justify-content:space-between ;
+    background-color: white;
+    width: 1100px;
+    padding: 10px;
+}
+.follow{
+    color: black;
+    margin-top: 8px;
+}
+a{
+    text-decoration: none;
+}
+.for{
+    font-weight: lighter;
+}
+.left-guy{
+    display: flex;
+    gap: 15px;
+}
+.jin{
+    margin-top: 7px;
+}
+.nav{
+    width: 25px;
+}
+.get{
+    border: none;
+    background-color: black;
+    color: white;
+    padding: 7px 15px;
+    border-radius: 26px;
+}
+form{
+    width: 400px;
+    margin: 0 auto;
+    background-color: white;
+    text-align: center;
+    padding: 20px 20px;
+    margin-top: 100px;
+    border-radius: 8px;
+}
+h1{
+    margin: 15px 0px;
+}
+h3{
+    text-align: left;
+    margin-bottom: 5px;
+    margin-top: 20px;
+    font-size: small;
+}
+.down{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+input{
+    padding: 9px;
+    border-radius: 5px;
+    border: 0.5px solid grey;
+}
+.submit{
+    padding: 9px;
+    background-color:blue;
+    border:none;
+    color: white;
+    border-radius: 5px;
+}
+.Google{
+    padding: 9px;
+    border-radius: 5px;
+    border: 0.5px solid grey;
+    background-color: white;
+}
+

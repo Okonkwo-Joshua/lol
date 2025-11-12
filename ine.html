@@ -1,0 +1,183 @@
+Quick Answer: In the Fetch API, GET is used to retrieve data from a server, while POST is used to send data to a server 
+(often to create or update resources). 
+GET requests put parameters in the URL, while POST requests send data in the request body2.
+
+🌐 Fetch API Basics
+The Fetch API is a modern way to make HTTP requests in JavaScript.
+
+It returns Promises, making it easier to handle asynchronous operations compared to older XMLHttpRequest.
+
+Syntax:
+
+js
+fetch(url, options)
+  .then(response => response.json())
+  .then(data => console.log(data))
+  .catch(error => console.error(error));
+📥 GET Method
+Purpose: Retrieve data from a server.
+
+How it works: Parameters are appended to the URL as query strings.
+
+Characteristics:
+
+Data is visible in the URL (less secure).
+
+Typically used for read-only operations.
+
+Idempotent: multiple identical requests give the same result.
+
+Example:
+
+js
+fetch('https://api.example.com/users?id=123')
+  .then(response => response.json())
+  .then(data => console.log(data));
+📤 POST Method
+Purpose: Send data to the server to create or update resources.
+
+How it works: Data is included in the request body, not the URL.
+
+Characteristics:
+
+More secure than GET for sensitive data (not exposed in URL).
+
+Used for actions that change server state (e.g., creating a new user).
+
+Requires additional options like method, headers, and body.
+
+Example:
+
+js
+fetch('https://api.example.com/users', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    name: 'John Doe',
+    email: 'john@example.com'
+  })
+})
+  .then(response => response.json())
+  .then(data => console.log(data));
+🔑 Key Differences Between GET and POST
+Feature	GET	POST
+Purpose	Retrieve data	Send data (create/update)
+Data Location	URL query string	Request body
+Visibility	Exposed in URL (less secure)	Hidden in body (more secure)
+Use Case	Reading/fetching resources	Submitting forms, creating records
+Idempotency	Yes (safe to repeat)	No (repeating may create duplicates)
+Sources: 2
+
+
+
+
+
+
+
+Perfect, let’s break this down step by step so you can see exactly what’s happening in your code 👇
+
+🔑 What the Code Does
+This JavaScript code fetches movie data from The Movie Database (TMDb) API, displays popular movies on page load, and allows the user to search for movies using a form.
+
+📌 Constants
+js
+const APILINK = 'https://api.themoviedb.org/3/discover/movie?...';
+const IMG_PATH = 'https://image.tmdb.org/t/p/w1280';
+const SEARCHAPI = "https://api.themoviedb.org/3/search/movie?...&query=";
+APILINK → URL to fetch popular movies sorted by popularity.
+
+IMG_PATH → Base URL for movie poster images.
+
+SEARCHAPI → URL for searching movies by keyword.
+
+📌 DOM Elements
+js
+const main = document.getElementById('section');
+const form = document.getElementById('form');
+const search = document.getElementById('query');
+main → The section in your HTML where movies will be displayed.
+
+form → The search form element.
+
+search → The input field where the user types a movie name.
+
+📌 Initial Call
+js
+returnMovies(APILINK)
+When the page loads, it immediately fetches and displays popular movies.
+
+📌 Function: returnMovies(url)
+js
+function returnMovies(url){
+    fetch(url).then(res => res.json())
+    .then(function(data){
+        console.log(data.results);
+        data.results.forEach(element => {
+            ...
+        });
+    });
+}
+fetch(url) → Makes an HTTP request to the API.
+
+res.json() → Converts the response into JSON format.
+
+data.results → Contains an array of movie objects.
+
+forEach(element) → Loops through each movie and builds HTML elements dynamically.
+
+📌 Creating Movie Cards
+Inside the loop:
+
+js
+const div_card = document.createElement('div')
+div_card.setAttribute("class", 'card')
+Creates a card for each movie.
+
+js
+const image = document.createElement('img')
+image.setAttribute('class', 'thumbnail')
+image.src = IMG_PATH + element.poster_path
+Creates an image element for the movie poster.
+
+Uses IMG_PATH + element.poster_path to get the full poster URL.
+
+If no poster exists, it skips that movie (if (!element.poster_path) return;).
+
+js
+const title = document.createElement('h3')
+title.innerHTML = `${element.title}`
+Displays the movie title.
+
+Finally, all elements are appended together and added to the main section.
+
+📌 Search Functionality
+js
+form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    main.innerHTML = '';
+    const searchItem = search.value;
+    if(searchItem) {
+        returnMovies(SEARCHAPI + searchItem);
+        search.value = '';
+    }
+});
+e.preventDefault() → Stops the form from refreshing the page.
+
+main.innerHTML = '' → Clears previous movie results.
+
+search.value → Gets the user’s input.
+
+Calls returnMovies() with the search API URL + user’s query.
+
+Resets the input field after search.
+
+🎬 Summary
+On page load → Fetches and displays popular movies.
+
+On search → Fetches and displays movies matching the search term.
+
+Dynamically creates HTML elements (div, img, h3) for each movie.
+
+Uses Fetch API to handle HTTP requests and JSON responses.

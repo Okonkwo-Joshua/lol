@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="tailwind.js"></script>
+    <style>
+        .box{
+            padding: 15px;
+            background-color: purple;
+            color: white;
+        }
+        .grid-layout{
+            display: grid;
+            grid-template-columns:  repeat(3,1fr);
+            grid-template-rows: 90px 300px 90px;
+            gap: 10px;
+        }
+        .column{
+            background:blue;
+            grid-column: span 2;
+        }
+        .row{
+            background-color: red;
+            grid-row:span 2;
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-layout">
+        <div class="box">box</div>
+        <div class="box">box</div>
+        <div class="box">box</div>
+        <div class="box column">box</div>
+        <div class="box">box</div>
+        <div class="box">box</div>
+        <div class="box">box</div>
+        <div class="box">box</div>
+        <div class="box row">box</div>
+        <div class="box">box</div>
+        <div class="box">box</div>
+        <div class="box">box</div>
+    </div>
+
+    <h1 class="bg-red-800 my-5 p">Tailwind Version</h1>
+
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Long Time</title>
+    <script src="tailwind.js"></script>
+</head>
+<body class="bg-[#00232B]">
+    <nav class=" flex mt-6 ml-6  justify-between         ">
+        <p class=" text-3xl text-white  ">ensage</p>
+        <button class="border text-white  rounded-l-3xl rounded-r-3xl font-semibold px-4 pt-1 pb-1 mr-6 lg:mr-50">GET IN TOUCH</button>
+    </nav>
+    <section class="">
+        <div class="text-white text-4xl/11 font-semibold ml-7 mt-18 lg:">
+            Designing  <br><img src="imgi_70_6804f5ba83ce01acd9c3554b_icon-fingertap.avif" alt="" class="w-10 inline"> software that  <br>embody <br><img src="imgi_71_6804f5ba9a99829e5ac9a568_icon-meditator.avif" alt="" class="w-10 inline"> wisdom and <br>feel <img src="imgi_72_6804f5ba3494ae7eba1787b5_icon-octopus.avif" alt="" class="w-10 inline"> natural
+        </div>
+        <p class="">
+            Ensage is a solo-run boutique led by <br>Zlatko Najdenovski,who‘s been designing <br>digital products and shaping brands accross multiple industries and company stages <br>since 2008.
+        </p>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+</body>
+</html>

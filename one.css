@@ -1,0 +1,24 @@
+:root{
+  --bg:#0f1724;
+  --panel:#0b1220;
+  --accent:#10b981;
+  --muted:#94a3b8;
+  --white:#e6eef8;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:linear-gradient(180deg,#071020 0%, #07182b 100%); color:var(--white)}
+main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px}
+h1{margin:0;font-size:20px;color:var(--accent)}
+.game-container{position:relative; display:inline-block; border-radius:8px; box-shadow:0 8px 30px rgba(2,6,23,0.7)}
+canvas{display:block;background:
+  radial-gradient(ellipse at center, rgba(255,255,255,0.02), transparent 30%),
+  linear-gradient(180deg, rgba(255,255,255,0.01), transparent 50%),
+  var(--panel);
+  border-radius:6px;
+  cursor:crosshair;
+}
+.overlay{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;display:flex;align-items:flex-start;justify-content:center;padding:10px}
+.instructions{margin-top:8px;background:rgba(2,6,23,0.6);color:var(--muted);padding:8px 12px;border-radius:6px;font-size:13px;pointer-events:auto}
+.credits{font-size:13px;color:var(--muted)}
+/* Score text drawn inside canvas; CSS only for page layout */

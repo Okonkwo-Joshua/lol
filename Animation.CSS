@@ -1,0 +1,56 @@
+.anim-box{
+    background-color: purple;
+    padding: 20px;
+    color: white;
+    width: 200px;
+    text-align: center;
+    border-radius: 5px;
+    margin: 20px;
+    animation: changeBg 5s infinite;
+    animation-fill-mode: forwards;
+    transition: all 0.3s ease;
+}
+
+
+.anim-box:hover{
+    padding: 20px;
+    background-color: orange;
+    height: 230px;
+    width: 230px;
+    animation: slideRight 3s infinite;
+    animation-fill-mode: forwards;
+    cursor: pointer;
+}
+
+@keyframes changeBg{
+     0% {
+    background: purple;
+    color: white;
+    
+}
+     15% {
+    background:blue
+}
+     45% { background:green;
+
+}
+     75% {
+    background: cyan;
+}
+     100% {
+    background: orange;
+}   
+}
+
+@keyframes slideRight{
+     0% {
+    transform:translateX(0)
+}
+     50% {
+    transform: translateX(300px);
+}
+    100% {
+    transform: translateX(0);
+}
+}
+

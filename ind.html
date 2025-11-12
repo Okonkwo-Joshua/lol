@@ -1,0 +1,139 @@
+
+<!DOCTYPE html> <!-- Declares this is an HTML5 document -->
+<html lang="en"> <!-- Sets the language to English -->
+<head>
+  <meta charset="UTF-8"> <!-- Ensures proper text encoding -->
+  <title>Quiz App</title> <!-- Title shown in browser tab -->
+  <script src="tailwind.js"></script> <!-- Loads Tailwind CSS from CDN -->
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+  <!-- Body with light gray background, flexbox centering, full viewport height -->
+
+  <div class="bg-white shadow-lg rounded-lg p-6 w-full max-w-xl">
+    <!-- Main quiz container: white background, shadow, rounded corners, padding, max width -->
+
+    <h1 class="text-2xl font-bold mb-4 text-center">Simple Quiz</h1>
+    <!-- Quiz title: large bold text, margin-bottom, centered -->
+
+    <div id="quiz-container" class="space-y-4"></div>
+    <!-- Empty container where questions will be injected dynamically -->
+
+    <div class="flex justify-between mt-6">
+      <!-- Navigation buttons container: spaced apart with flexbox -->
+
+      <button id="prev-btn" 
+              class="bg-blue-500 text-white px-4 py-2 rounded disabled:opacity-50">
+        Previous
+      </button>
+      <!-- "Previous" button: blue background, white text, padding, rounded corners.
+           Disabled state makes it semi-transparent -->
+
+      <button id="next-btn" 
+              class="bg-blue-500 text-white px-4 py-2 rounded">
+        Next
+      </button>
+      <!-- "Next" button: styled similarly -->
+    </div>
+
+    <div class="mt-6 text-center">
+      <button id="submit-btn" 
+              class="bg-green-500 text-white px-6 py-2 rounded hidden">
+        Submit Quiz
+      </button>
+      <!-- "Submit Quiz" button: green background, hidden initially -->
+    </div>
+
+    <div id="result" class="mt-6 text-center text-xl font-semibold"></div>
+    <!-- Empty div where final score will be displayed -->
+  </div>
+
+  <script>
+    // Quiz data: array of question objects
+    const quizData = [
+      {
+        question: "What is the capital of France?",
+        options: ["Berlin", "Madrid", "Paris", "Rome"],
+        answer: "Paris"
+      },
+      {
+        question: "Which language runs in a web browser?",
+        options: ["Java", "C", "Python", "JavaScript"],
+        answer: "JavaScript"
+      },
+      {
+        question: "What does CSS stand for?",
+        options: ["Central Style Sheets", "Cascading Style Sheets", "Computer Style Sheets", "Creative Style System"],
+        answer: "Cascading Style Sheets"
+      }
+    ];
+
+    let currentQuestion = 0; // Tracks which question is currently displayed
+    const userAnswers = [];  // Stores user’s selected answers
+
+    // Get references to HTML elements
+    const quizContainer = document.getElementById("quiz-container");
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const submitBtn = document.getElementById("submit-btn");
+    const result = document.getElementById("result");
+
+    // Function to load a question into the container
+    function loadQuestion(index) {
+      const q = quizData[index]; // Get current question object
+      quizContainer.innerHTML = `
+        <h2 class="text-lg font-semibold">${q.question}</h2>
+        ${q.options.map(opt => `
+          <label class="block">
+            <input type="radio" name="option" value="${opt}" 
+              ${userAnswers[index] === opt ? "checked" : ""} class="mr-2">
+            ${opt}
+          </label>
+        `).join("")}
+      `;
+      // Above: creates radio buttons for each option, pre-checks if user already answered
+
+      prevBtn.disabled = index === 0; // Disable "Previous" on first question
+      nextBtn.style.display = index === quizData.length - 1 ? "none" : "inline-block";
+      // Hide "Next" on last question
+
+      submitBtn.classList.toggle("hidden", index !== quizData.length - 1);
+      // Show "Submit" only on last question
+    }
+
+    // Function to save selected answer
+    function saveAnswer() {
+      const selected = document.querySelector('input[name="option"]:checked');
+      if (selected) {
+        userAnswers[currentQuestion] = selected.value; // Store answer in array
+      }
+    }
+
+    // Event listener for "Previous" button
+    prevBtn.addEventListener("click", () => {
+      saveAnswer();          // Save current answer
+      currentQuestion--;     // Move back one question
+      loadQuestion(currentQuestion); // Reload question
+    });
+
+    // Event listener for "Next" button
+    nextBtn.addEventListener("click", () => {
+      saveAnswer();          // Save current answer
+      currentQuestion++;     // Move forward one question
+      loadQuestion(currentQuestion); // Reload question
+    });
+
+    // Event listener for "Submit" button
+    submitBtn.addEventListener("click", () => {
+      saveAnswer(); // Save last answer
+      let score = 0;
+      quizData.forEach((q, i) => {
+        if (userAnswers[i] === q.answer) score++; // Compare answers
+      });
+      result.textContent = `Your score: ${score} / ${quizData.length}`;
+      // Display final score
+    });
+
+    // Initialize quiz by loading first question
+    loadQuestion(currentQuestion);
+  </script>
+</body>

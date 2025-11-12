@@ -1,0 +1,179 @@
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz App</title>
+  <script src="tailwind.js"></script>
+</head>
+<body class="bg-[#131313] flex items-center justify-center min-h-screen">
+  <div class="bg-orange-300 shadow-lg rounded-lg p-6 w-full max-w-xl">
+    <h1 class="text-2xl font-bold mb-4 text-center">Simple Quiz</h1>
+    
+    
+    <div id="quiz-container" class="space-y-4 "></div>
+    
+    
+    <div class="flex justify-between mt-6">
+      <button id="prev-btn" class="bg-black text-white px-4 py-2 rounded disabled:opacity-50">Previous</button>
+      <button id="next-btn" class="bg-black text-white px-7 py-2 rounded">Next</button>
+    </div>
+    
+    
+    <div class="mt-6 text-center">
+      <button id="submit-btn" class="bg-white px-6 py-2 rounded hidden  text-black ">Submit Quiz</button>
+    </div>
+    
+    
+    <div id="result" class="mt-6 text-center text-xl font-semibold"></div>
+
+    <div class="mt-6 text-center">
+      <button id="restart-btn" class="bg-green-600 text-white px-6 py-2 rounded hidden">Restart Quiz</button>
+    </div>
+  </div>
+
+
+  <script> 
+    const quizData = [
+      {
+        question: "What is the capital of France?",
+        options: ["Berlin", "Madrid", "Paris", "Rome"],
+        answer: "Paris"
+      },
+      {
+        question: "Which language runs in a web browser?",
+        options: ["Java", "C", "Python", "JavaScript"],
+        answer: "JavaScript"
+      },
+      {
+        question: "What does CSS stand for?",
+        options: ["Central Style Sheets", "Cascading Style Sheets", "Computer Style Sheets", "Creative Style System"],
+        answer: "Cascading Style Sheets"
+      },      
+      {
+        question: "What does OK stand for?",
+        options: ["Objection Killed", "Objection Killer", "Okay", "Over Kill"],
+        answer: "Objection Killed"
+      },
+      {
+        question: "What does HTML stand for?",
+        options: ["Hyper Text Markup Linguistics", "Hater Test Merry Language", "Hyper Test Markup Language", "Hyper Text Markup Language"],
+        answer: "Hyper Text Markup Language"
+      },
+      {
+        question: "What gets bigger the more you take out of it?",
+        options: ["A hole", "Cream", "Ice Cream", "Sand"],
+        answer: "A hole"
+      },
+      {
+        question: "What goes up but never comes down?",
+        options: ["A bullet", "Rain", "The sky", "Age"],
+        answer: "Age"
+      },
+      {
+        question: "What is your's but you never use it?",
+        options: ["Your name", "Your hair", "Your legs", "Your face"],
+        answer: "Your name"
+      },
+      {
+        question: "What makes moves while being seated?",
+        options: ["A dancer", "A driver", "A pen", "A chess player"],
+        answer: "A chess player"
+      },
+      {
+        question: "What can you break without any effort?",
+        options: ["A table", "A broom stick", "A promise", "Silence"],
+        answer:  "Silence"
+      }
+      
+    ];
+
+    let currentQuestion = 0;
+    let userAnswers = [];
+    let shuffledQuiz = [];
+
+    const quizContainer = document.getElementById("quiz-container");
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const submitBtn = document.getElementById("submit-btn");
+    const result = document.getElementById("result");
+    const restartBtn = document.getElementById("restart-btn");
+
+    // Shuffle helper function
+    function shuffleArray(array) {
+      return array.sort(() => Math.random() - 0.5);
+    }
+
+    
+    function loadQuestion(index) {
+      const q = shuffledQuiz[index];
+      let html = `<h2 class="text-lg font-semibold">${q.question}</h2>`;
+
+      // To Shuffle the Options.
+      const shuffledOptions = shuffleArray([...q.options]);
+
+      shuffledOptions.forEach(opt => {
+        const checked = userAnswers[index] === opt ? "checked" : "";
+        html += `
+          <label class="block">
+            <input type="radio" name="option" value="${opt}" ${checked} class="mr-2">
+            ${opt}
+          </label>
+        `;
+      });
+
+      quizContainer.innerHTML = html;
+
+      prevBtn.disabled = index === 0;
+      nextBtn.style.display = index === shuffledQuiz.length - 1 ? "none" : "inline-block";
+      submitBtn.classList.toggle("hidden", index !== shuffledQuiz.length - 1);
+    }
+
+    // Save selected answer
+    function saveAnswer() {
+      const selected = document.querySelector('input[name="option"]:checked');
+      if (selected) {
+        userAnswers[currentQuestion] = selected.value;
+      }
+    }
+
+    
+    prevBtn.addEventListener("click", () => {
+      saveAnswer();
+      currentQuestion--;
+      loadQuestion(currentQuestion);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      saveAnswer();
+      currentQuestion++;
+      loadQuestion(currentQuestion);
+    });
+
+    
+    submitBtn.addEventListener("click", () => {
+      saveAnswer();
+      let score = 0;
+      shuffledQuiz.forEach((q, i) => {
+        if (userAnswers[i] === q.answer) score++;
+      });
+      result.textContent = `Your score: ${score} / ${shuffledQuiz.length}`;
+      restartBtn.classList.remove("hidden"); // Show restart button
+    });
+
+    
+    restartBtn.addEventListener("click", () => {
+      currentQuestion = 0;
+      userAnswers = [];
+      result.textContent = "";
+      restartBtn.classList.add("hidden");
+
+      shuffledQuiz = shuffleArray([...quizData]);
+      loadQuestion(currentQuestion);
+    });
+
+    // Initialize quiz
+    shuffledQuiz = shuffleArray([...quizData]);
+    loadQuestion(currentQuestion);
+
+  </script>
+</body>

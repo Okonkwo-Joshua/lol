@@ -1,0 +1,54 @@
+*{
+    margin: 0;
+    padding: 0;  
+     box-sizing: border-box;  
+}     
+body{
+    margin: 0 auto;
+    width: 600px;
+    background-color: rgb(9, 7, 107);
+   
+}
+.margin-top{ 
+    margin-top: 100px;
+    }
+    h2{
+        text-align: center;
+        font-weight: lighter;
+        margin-bottom: 20px;
+    }
+    form{
+        background-color: white;
+        padding: 30px;
+        display: block;
+        justify-items: center;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+        border-radius: 10px
+    }
+    .Ten{
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    .Ice{
+        width: 500px;
+        padding: 10px;  
+    }
+    .Icy{
+        width: 500px;
+        background-color: rgb(30, 214, 13);
+        border: none;
+        margin-bottom: 20px;
+        color: white;
+        padding: 10px;
+    }
+    button{
+        color: blue;
+        margin-bottom: 10px;
+    }
+    .kill{
+        text-align: center;
+        color: white;
+    }
+    .killer{
+        margin-top: 20px;
+    }

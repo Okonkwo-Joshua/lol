@@ -1,0 +1,59 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    width: 600px;
+    background-color: rgb(7, 7, 102);
+    margin: 0 auto;
+}
+.background{
+    margin-top: 100px;
+}
+h2{
+    text-align: center;
+    font-weight: lighter;
+    margin-bottom: 20px;
+}
+form{
+    background-color: white;
+    padding: 30px;
+    display: block;
+    justify-items: center;
+    border-radius: 9px;
+}
+.btn{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.wide{
+    width: 500px;
+    padding: 10px;
+}
+.wider{
+    width: 500px;
+    padding: 10px;
+    background-color: rgb(18, 211, 18);
+    color: white;
+    border: none;
+    margin-bottom: 20px;
+}
+p{
+    color: blue;
+    margin-bottom: 10px;
+}
+.outside{
+    text-align: center;
+    color: white;
+}
+.outsider{
+    text-align: center;
+    color: white;
+    margin-top: -10px;
+}
+
+.outside-guy{
+    margin-top: 20px;
+}

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TYLET</title>
+    <style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.warp{
+    background-color: orangered;
+    width:auto;
+    /* margin: 0 auto; */
+    padding: 20px 0px;
+    
+}
+nav{
+    background-color: white;
+    display: flex;
+    justify-content: space-between;
+}
+.first{
+    width: 32px;
+    height: 35px;
+    margin-top: -4px;
+    margin-bottom: 3px;
+    border: 6px solid orange;
+    border-style: double;
+    border-radius: 50px;
+}
+.left{
+    display: flex;
+    padding-top: 10px;
+    /* padding-left: 20px; */
+    
+}
+.middle{
+    padding-top: 10px;
+    font-size: x-large;
+    padding-right: 170px;
+}
+.right{
+    padding-top: 2px;
+    /* padding-right: 30px; */
+}
+.Get{
+    padding: 10px;
+    background-color: black;
+    color:white;
+    border-radius: 20px;
+    padding: 12px 22px;
+    border: none;
+}
+.container{
+    display: flex;
+    width: 830px;
+    /* height: 550px; */
+    margin: 0 auto;
+    background-color: white;
+    margin-top: 55px;
+    border-radius: 20px;
+}
+.left-part{
+    flex: 1;
+}
+.right-part{
+    flex: 1;
+    padding-left: 40px;
+}
+.left-img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+}
+.TYLET{
+    padding-top: 40px;
+    padding-bottom: 70px;
+}
+h1{
+    padding-bottom: 13px;
+}
+.email{
+    padding-top: 20px;
+    padding-bottom: 8px;
+}
+#email{
+    display: flex;
+    flex-direction: column;
+    height:45px ;
+    width: 355px;
+    padding: 10px 10px;
+    border: 3px solid orangered;
+    border-radius: 9px;
+}
+.password{
+    padding-top: 20px;
+    padding-bottom: 8px;
+}
+#password{
+    display: flex;
+    flex-direction: column;
+    height:45px ;
+    width: 355px;
+    padding: 10px 10px;
+    margin-bottom: 20px;
+    border: 3px solid orangered;
+    border-radius: 9px;
+}
+
+.submit{
+    display: flex;
+    flex-direction: column;
+    /* height:45px ; */
+    width: 355px;
+    padding: 20px 10px;
+    background-color: blue;
+    color: white;
+    border: none;
+    /* border: 3px solid orangered; */
+    border-radius: 9px;
+
+}
+.last{
+    margin-top: 15px;
+    margin-bottom: 20px;
+}
+a{
+    text-decoration: none;
+    color: black;
+}
+
+    </style>
+</head>
+<body>
+    <div class="warp">
+        <nav>
+            <div class="left"><img src="bird_2.jpg" alt="logo" class="first">
+            <h2>TYLET Your First Choice</h2>
+            </div>
+
+            <div class="middle"><b> TYLET Login Page</b></div>
+
+            <div class="right"><button type="submit" class="Get">Get In Touch</button>   </div>
+        </nav>
+
+        <div class="container">
+
+            <div class="left-part"><img src="New.jpg" alt="left side" class="left-img"></div>
+
+            <div class="right-part">
+                <form >
+                    <h2 class="TYLET">TYLET</h2>
+                    <h1>Login</h1>
+                    <p>Enter your email and password to login our dashboard</p>
+                    <h3 class="email">Email</h3>
+                    <input type="email" name="email" id="email" required placeholder="Enter your email address">
+                    <h3 class="password">Password</h3>
+                    <input type="password" name="password" id="password" required placeholder="Enter your password">
+                    <button type="submit" class="submit">Submit</button>
+                    <div class="last"><p>Don't have an account?<b> <a href="http://google.com">Login</a></b></p>
+                    <b>Forgot password?</b></div>
+                </form>
+            </div>
+        </div>
+    </div>    
+</body>
+</html>
